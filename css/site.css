@@ -986,3 +986,23 @@ html.locked { overflow: hidden; }
 }
 .brands .brand:hover { background: var(--navy); color: #f4efe6; }
 .brands .brand:hover .no, .brands .brand:hover p { color: #b9b2a3; }
+
+/* Merklogo's: eenkleurig in inkt, crème op donkere vlakken */
+.blogo { display: block; width: auto; max-width: 100%; }
+.brand b.has-logo { display: flex; align-items: center; justify-content: center; height: 48px; margin-top: 16px; }
+.brand b.has-logo .blogo { max-height: 44px; max-width: 200px; transition: filter .5s var(--ease); }
+.brands .brand:nth-child(1) .blogo, .brands .brand:hover .blogo { filter: brightness(0) invert(.94) sepia(.12); }
+.brandrow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px; }
+.brandrow a { display: flex; align-items: center; justify-content: center; height: 64px; padding: 0 24px; border-radius: 20px; background: var(--paper); transition: background-color .25s var(--ease); }
+.brandrow a:hover { background: var(--sage); }
+.brandrow .blogo { max-height: 28px; max-width: 150px; }
+.bword { font: 500 22px/1 var(--serif); color: var(--ink); letter-spacing: .01em; }
+@media (max-width: 960px) {
+  .brandrow { gap: 8px; }
+  .brandrow a { height: 52px; padding: 0 16px; border-radius: 16px; }
+  .brandrow .blogo { max-height: 22px; max-width: 110px; }
+  .bword { font-size: 18px; }
+}
+.catnav .wrap::before { content: none; }
+.brandrow .blogo[src*="aqua"] { max-height: 40px; max-width: 170px; }
+.brand b.has-logo .blogo[src*="aqua"] { max-height: 56px; }

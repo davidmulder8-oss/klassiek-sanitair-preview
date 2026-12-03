@@ -41,6 +41,17 @@
   };
   const ic = (n, cls = "") => `<svg class="icon ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
 
+  /* ---------- Merklogo's (eenkleurig, huisstijl) ---------- */
+  const BRANDS = [
+    ["Heritage", "img/brands/heritage.png", /heritage/i],
+    ["St. James", "img/brands/st-james.svg", /st\.? ?james/i],
+    ["Aqua Prestige", "img/brands/aqua-prestige.png", /aqua ?prestige/i],
+    ["Windsor", "", /windsor/i],
+    ["Herzbach", "img/brands/herzbach.png", /herzbach/i]
+  ];
+  const brandMark = ([name, src]) => src ? `<img class="blogo" src="${src}" alt="${name}" loading="lazy">` : `<span class="bword">${name}</span>`;
+  const brandsIn = text => BRANDS.filter(b => b[2].test(text || ""));
+
   /* ---------- Gegevens ---------- */
   const NAMES = {
     "klassieke-wastafel-en-douchekranen": "Kranen",
@@ -354,6 +365,8 @@
     $("#title").innerHTML = `<span class="ln"><span style="--i:0">${esc(label)}</span></span>`;
     $("#intro").textContent = c && c.desc ? c.desc : "";
     $("#intro").hidden = !(c && c.desc);
+    const bs = c ? brandsIn(c.desc) : [];
+    if (bs.length) $("#intro").insertAdjacentHTML("afterend", `<div class="brandrow rv" aria-label="Merken in deze collectie">${bs.map(b => `<a href="winkel.html?q=${encodeURIComponent(b[0])}" title="Alle producten van ${b[0]}">${brandMark(b)}</a>`).join("")}</div>`);
 
     const base = c ? inCat(st.cat) : products;
     const sideHtml = () => `
