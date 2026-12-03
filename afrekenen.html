@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afrekenen | Klassiek Sanitair</title>
+<meta name="description" content="Afrekenen bij Klassiek Sanitair.">
+<meta name="theme-color" content="#141922">
+<link rel="icon" href="img/logo-ink.png">
+<link rel="stylesheet" href="css/site.css?v=6">
+</head>
+<body data-page="checkout">
+<div id="site-header"></div>
+<main>
+<div class="wrap">
+  <div class="page-head"><nav class="crumbs rv"><a href="index.html">Home</a><span>/</span><a href="winkelmand.html">Winkelmand</a><span>/</span><span>Afrekenen</span></nav><h1 class="lines"><span class="ln"><span style="--i:0">Afrekenen</span></span></h1></div>
+  <div class="steps-bar rv" aria-label="Stappen"><span class="done"><i>1</i>Winkelmand</span><span class="sep"></span><span class="cur" aria-current="step"><i>2</i>Gegevens en levering</span><span class="sep"></span><span><i>3</i>Betalen</span></div>
+  <div class="checkout" id="checkout">
+    <form id="coform">
+      <section class="cosec"><h2><small>01</small>Contactgegevens</h2>
+        <div class="fgrid">
+          <div class="field"><input id="f-fn" name="fn" autocomplete="given-name" placeholder=" " required><label for="f-fn">Voornaam</label></div>
+          <div class="field"><input id="f-ln" name="ln" autocomplete="family-name" placeholder=" " required><label for="f-ln">Achternaam</label></div>
+          <div class="field"><input id="f-em" name="em" type="email" autocomplete="email" placeholder=" " required><label for="f-em">E-mailadres</label></div>
+          <div class="field"><input id="f-tel" name="tel" type="tel" autocomplete="tel" placeholder=" "><label for="f-tel">Telefoon (voor de bezorger)</label></div>
+        </div></section>
+      <section class="cosec"><h2><small>02</small>Levering</h2>
+        <div class="choice">
+          <label class="opt"><input type="radio" name="mode" value="ship" checked><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><span><b>Bezorgen</b><span>Verzendkosten volgen op je adres</span></span></label>
+          <label class="opt"><input type="radio" name="mode" value="pickup"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9 4.5 4h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg><span><b>Ophalen in de showroom</b><span>Op afspraak, we bellen als het klaarstaat</span></span></label>
+        </div>
+        <div class="fgrid" id="addr" style="margin-top:24px">
+          <div class="field full"><input id="f-st" name="st" autocomplete="address-line1" placeholder=" " data-req="1"><label for="f-st">Straat en huisnummer</label></div>
+          <div class="field"><input id="f-pc" name="pc" autocomplete="postal-code" placeholder=" " data-req="1"><label for="f-pc">Postcode</label></div>
+          <div class="field"><input id="f-pl" name="pl" autocomplete="address-level2" placeholder=" " data-req="1"><label for="f-pl">Plaats</label></div>
+        </div></section>
+      <section class="cosec"><h2><small>03</small>Betalen</h2>
+        <div class="paynote"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Dit is een preview van de nieuwe webshop. De betaalprovider wordt gekoppeld bij livegang, er wordt nu niets afgeschreven of verstuurd.</span></div>
+        <div class="field" style="margin-top:24px"><textarea id="f-msg" name="msg" placeholder=" " rows="3"></textarea><label for="f-msg">Opmerking bij je bestelling (optioneel)</label></div>
+      </section>
+    </form>
+    <aside class="cosum">
+      <h2>Je bestelling</h2>
+      <div id="sum-lines"></div>
+      <div class="row"><span>Subtotaal</span><span id="sum-sub"></span></div>
+      <div class="row"><span>Verzending</span><span id="sum-ship"></span></div>
+      <div class="row total"><span>Totaal incl. btw</span><span id="sum-tot"></span></div>
+      <button class="btn btn-gold" type="submit" form="coform"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Bestelling plaatsen</button>
+      <div class="co-msg" id="co-msg" hidden role="status">Dit is een preview: de bestelling is niet verstuurd. Bestellen kan nu nog via <a href="mailto:info@klassieksanitair.nl">info@klassieksanitair.nl</a> of 06 51 60 51 18.</div>
+      <a class="link" href="winkelmand.html" style="margin-top:16px">Terug naar winkelmand</a>
+    </aside>
+  </div>
+</div>
+</main>
+<div id="site-footer"></div>
+<script src="js/data.js"></script>
+<script src="js/shop.js?v=6"></script>
+<div class="preview-note" role="note" style="position:fixed;left:16px;bottom:16px;z-index:200;background:#141922;color:#f4efe6;font:500 12px/16px system-ui,sans-serif;padding:8px 14px;border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,.18)">Concept-preview van een nieuw ontwerp · niet de officiële webshop</div>
+</body>
+</html>
