@@ -286,7 +286,7 @@
             <p class="about">Klassiek, Engels en landelijk sanitair van Heritage, Aqua Prestige en Windsor. Een familiebedrijf, onderdeel van Nuvelstijn Badkamers.</p></div>
           <div><h4>Collectie</h4><ul>${tops.slice(0, 8).map(c => `<li><a href="winkel.html?cat=${c.slug}">${esc(c.label)}</a></li>`).join("")}</ul></div>
           <div><h4>Klantenservice</h4><ul>
-            <li><a href="contact.html">Contact</a></li><li><a href="retourbeleid.html">Retourbeleid</a></li>
+            <li><a href="contact.html">Contact</a></li><li><a href="retourbeleid.html">Retourbeleid</a></li><li><a href="cookies.html">Cookies en privacy</a></li>
             <li><a href="https://klassieksanitair.nl/wp-content/uploads/2021/05/Algemene-voorwaarden-Nuvelstijn-Badkamers.pdf" target="_blank" rel="noopener">Algemene voorwaarden</a></li>
             <li><a href="winkel.html?cat=heritage-onderdelen">Onderdelen zoeken</a></li><li><a href="winkelmand.html">Winkelmand</a></li><li><a href="verlanglijst.html">Verlanglijst</a></li></ul></div>
           <div><h4>Showroom</h4><ul>
@@ -698,6 +698,21 @@
     });
   }
 
+  /* ---------- Cookiemelding (alleen functionele opslag, geen tracking) ---------- */
+  function cookieNotice() {
+    try { if (localStorage.getItem("ks-cookie")) return; } catch (e) { return; }
+    const el = document.createElement("div");
+    el.className = "cookie"; el.setAttribute("role", "region"); el.setAttribute("aria-label", "Cookiemelding");
+    el.innerHTML = `<p><b>Cookies</b>We gebruiken alleen functionele opslag, zodat je winkelmand en verlanglijst bewaard blijven. Geen tracking en geen advertentiecookies.</p>
+      <div class="row"><button class="btn btn-gold" type="button" data-cookie-ok>Prima</button><a class="link" href="cookies.html">Meer over cookies</a></div>`;
+    document.body.appendChild(el);
+    setTimeout(() => el.classList.add("on"), reduced ? 0 : 1200);
+    el.querySelector("[data-cookie-ok]").addEventListener("click", () => {
+      try { localStorage.setItem("ks-cookie", "1"); } catch (e) { }
+      el.classList.remove("on"); setTimeout(() => el.remove(), 500);
+    });
+  }
+
   /* ---------- Start ---------- */
   $("#site-header").outerHTML = header();
   $("#site-footer").outerHTML = footer();
@@ -710,5 +725,5 @@
   transitions();
   scrollFx();
   rails();
-  loader().then(() => { observe(); counters(); });
+  loader().then(() => { observe(); counters(); cookieNotice(); });
 })();
